@@ -1,9 +1,18 @@
 ---
 import { ui, caseStudies, tools, contact, path, type Lang } from '../data/content';
+import { siWhatsapp, siInstagram, siTiktok } from 'simple-icons';
+import { Phone, Mail } from 'lucide-static';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
 const num = (i: number) => String(i + 1).padStart(2, '0');
+const links = [
+  { label: t.contact.whatsapp, href: contact.whatsapp, path: siWhatsapp.path, external: true },
+  { label: t.contact.call, href: contact.phoneHref, svg: Phone },
+  { label: t.contact.email, href: `mailto:${contact.email}`, svg: Mail },
+  { label: 'Instagram', href: contact.instagram, path: siInstagram.path, external: true },
+  { label: 'TikTok', href: contact.tiktok, path: siTiktok.path, external: true },
+];
 ---
 <section class="hero">
   <div class="hero-glow" aria-hidden="true"></div>
@@ -112,15 +121,19 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
       <p class="section-intro">{t.contact.desc}</p>
       <div class="direct">
         <p class="direct-label">{t.contact.direct}</p>
-        <ul class="direct-list">
-          <li><a href={contact.whatsapp} target="_blank" rel="noopener">{t.contact.whatsapp}<span dir="ltr">{contact.phone}</span></a></li>
-          <li><a href={contact.phoneHref}>{t.contact.call}<span dir="ltr">{contact.phone}</span></a></li>
-          <li><a href={`mailto:${contact.email}`}>{t.contact.email}<span dir="ltr">{contact.email}</span></a></li>
+        <ul class="icon-links">
+          {links.map((l) => (
+            <li>
+              <a href={l.href} aria-label={l.label} title={l.label} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined}>
+                {l.path ? (
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d={l.path} fill="currentColor" /></svg>
+                ) : (
+                  <Fragment set:html={l.svg} />
+                )}
+              </a>
+            </li>
+          ))}
         </ul>
-        <p class="socials">
-          <a href={contact.instagram} target="_blank" rel="noopener">Instagram</a>
-          <a href={contact.tiktok} target="_blank" rel="noopener">TikTok</a>
-        </p>
       </div>
     </div>
 
