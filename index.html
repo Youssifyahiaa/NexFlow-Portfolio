@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr" class="scroll-smooth">
 <head>
-  <meta name="color-scheme" content="dark" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nexflow | AI Agents, Workflows & Business Automation</title>
@@ -33,14 +32,9 @@
       theme: {
         extend: {
           colors: {
-            // Nexflow dark theme. Brand: navy #0D1530, gradient #1E7BFF -> #4B1FFF
-            surface: '#121C42',
-            indigo: { 50:'#18235A', 100:'#223073', 200:'#2E3F94', 500:'#1E7BFF', 600:'#5E8EFF', 700:'#8B6BFF', 900:'#0D1530' },
-            slate: { 50:'#0A1029', 100:'#1A2550', 200:'#25315F', 300:'#344178', 400:'#7F8BB3', 500:'#A2ACCB', 600:'#B6BFDA', 700:'#CBD2E8', 800:'#2A3A80', 900:'#F3F5FF' },
-            emerald: { 50:'#0F2A2C', 100:'#16413F', 500:'#10B981', 600:'#34D399', 700:'#6EE7B7' },
-            sky: { 50:'#0F2444', 100:'#16355F', 600:'#38BDF8', 700:'#7DD3FC' },
-            amber: { 50:'#2A230F', 100:'#40331A', 600:'#FBBF24', 700:'#FCD34D' },
-            rose: { 600:'#FB7185' },
+            // Nexflow brand: navy #0D1530, gradient #1E7BFF -> #4B1FFF
+            indigo: { 50:'#EEF3FF', 100:'#DCE6FF', 200:'#B8CCFF', 500:'#1E7BFF', 600:'#3A4DFF', 700:'#4B1FFF', 900:'#0D1530' },
+            slate: { 900:'#0D1530' },
           },
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
@@ -55,15 +49,15 @@
     [dir="rtl"] { font-family: 'Readex Pro', sans-serif; }
     html { scroll-padding-top: 88px; }
     .custom-scrollbar::-webkit-scrollbar { width: 6px; }
-    .custom-scrollbar::-webkit-scrollbar-track { background: #121C42; }
-    .custom-scrollbar::-webkit-scrollbar-thumb { background: #344178; border-radius: 9999px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #f8fafc; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
     .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
   </style>
 </head>
-<body class="bg-[#0D1530] text-slate-700 font-sans antialiased selection:bg-indigo-100 selection:text-white">
+<body class="bg-white text-slate-700 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
 
   <!-- Header -->
-  <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#0D1530]/85 border-b border-slate-200">
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/85 border-b border-slate-200">
     <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
         <a href="#" class="flex items-center gap-2"><img src="assets/nexflow-mark.png" alt="Nexflow logo" class="h-9 w-9 object-contain" width="36" height="36" /><span class="text-lg font-bold tracking-tight text-slate-900">Nexflow</span></a>
@@ -82,17 +76,17 @@
       </nav>
 
       <div class="flex items-center gap-3">
-        <button id="langToggle" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-surface border border-slate-200 text-xs font-medium text-slate-600 hover:text-slate-900 hover:border-slate-300 transition">
+        <button id="langToggle" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-600 hover:text-slate-900 hover:border-slate-300 transition">
           <i data-lucide="globe" class="w-3.5 h-3.5 text-indigo-500"></i>
           <span id="langLabel">العربية</span>
         </button>
 
-        <a href="#contact" class="hidden sm:flex text-sm font-semibold px-4 py-2 rounded-md bg-gradient-to-r from-indigo-500 to-[#4B1FFF] hover:opacity-90 text-white transition items-center gap-1.5 shadow-sm">
+        <a href="#contact" class="hidden sm:flex text-sm font-semibold px-4 py-2 rounded-md bg-slate-900 hover:bg-slate-800 text-white transition items-center gap-1.5 shadow-sm">
           <span data-i18n="nav_cta">Book a Call</span>
           <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
         </a>
 
-        <button id="mobileNavToggle" aria-label="Toggle menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300 transition">
+        <button id="mobileNavToggle" aria-label="Toggle menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-md bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300 transition">
           <i data-lucide="menu" id="mobileNavIconOpen" class="w-4.5 h-4.5" style="width:18px;height:18px;"></i>
           <i data-lucide="x" id="mobileNavIconClose" class="hidden w-4.5 h-4.5" style="width:18px;height:18px;"></i>
         </button>
@@ -100,7 +94,7 @@
     </div>
 
     <!-- Mobile Nav Panel -->
-    <div id="mobileNavPanel" class="hidden md:hidden border-t border-slate-200 bg-surface">
+    <div id="mobileNavPanel" class="hidden md:hidden border-t border-slate-200 bg-white">
       <nav class="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-1 text-sm font-medium text-slate-600">
         <a href="#services" class="mobile-nav-link py-2.5 border-b border-slate-100 hover:text-slate-900 transition-colors" data-i18n="nav_services">Services</a>
         <a href="#projects" class="mobile-nav-link py-2.5 border-b border-slate-100 hover:text-slate-900 transition-colors" data-i18n="nav_projects">Case Studies</a>
@@ -121,22 +115,22 @@
 
       <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-6">
         <span data-i18n="hero_title_1">Your team does the important work.</span> <br/>
-        <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-[#6B4BFF]" data-i18n="hero_title_highlight">We automate the rest.</span>
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-indigo-700" data-i18n="hero_title_highlight">We automate the rest.</span>
       </h1>
 
       <p class="text-base sm:text-lg text-slate-500 leading-relaxed mb-10 max-w-2xl font-normal" data-i18n="hero_description">We build AI agents and automated workflows for growing businesses: sales and support assistants on Instagram and WhatsApp, finance and operations automation, custom business systems, and SaaS products.</p>
 
       <div class="flex flex-wrap items-center justify-center sm:justify-start gap-4 mb-14">
-        <a href="#projects" class="px-6 py-3.5 rounded-lg bg-gradient-to-r from-indigo-500 to-[#6B4BFF] hover:opacity-90 text-white text-sm font-semibold transition flex items-center gap-2 shadow-sm">
+        <a href="#projects" class="px-6 py-3.5 rounded-lg bg-gradient-to-r from-indigo-500 to-indigo-700 hover:opacity-90 text-white text-sm font-semibold transition flex items-center gap-2 shadow-sm">
           <span data-i18n="hero_btn_explore">See Our Work</span>
           <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
         </a>
-        <a href="#get-started" class="px-6 py-3.5 rounded-lg bg-surface hover:bg-slate-100 text-slate-700 text-sm font-semibold border border-slate-200 transition" data-i18n="hero_btn_consult">Book a Consultation</a>
+        <a href="#get-started" class="px-6 py-3.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold border border-slate-200 transition" data-i18n="hero_btn_consult">Book a Consultation</a>
       </div>
 
       <!-- Stats -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-slate-200 pt-6">
-        <div class="p-4 rounded-xl bg-surface border border-slate-200 shadow-sm">
+        <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
           <div class="flex items-center justify-between text-[11px] font-medium text-slate-400 uppercase tracking-wider">
             <span data-i18n="stat_latency_label">Creative production</span>
             
@@ -145,7 +139,7 @@
           <p class="text-[12px] text-slate-500 mt-1" data-i18n="stat_latency">AI-generated ad images in under 5 minutes</p>
         </div>
 
-        <div class="p-4 rounded-xl bg-surface border border-slate-200 shadow-sm">
+        <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
           <div class="flex items-center justify-between text-[11px] font-medium text-slate-400 uppercase tracking-wider">
             <span data-i18n="stat_resolution_label">Languages</span>
             
@@ -154,7 +148,7 @@
           <p class="text-[12px] text-slate-500 mt-1" data-i18n="stat_resolution">Agents that reply in Arabic and English</p>
         </div>
 
-        <div class="p-4 rounded-xl bg-surface border border-slate-200 shadow-sm">
+        <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
           <div class="flex items-center justify-between text-[11px] font-medium text-slate-400 uppercase tracking-wider">
             <span data-i18n="stat_uptime_label">Approach</span>
             
@@ -175,7 +169,7 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
         <!-- Service 1: AI Automation (core) -->
-        <div class="relative rounded-2xl bg-surface border-2 border-indigo-200 shadow-sm hover:shadow-md transition-shadow p-6 sm:p-7 flex flex-col">
+        <div class="relative rounded-2xl bg-white border-2 border-indigo-200 shadow-sm hover:shadow-md transition-shadow p-6 sm:p-7 flex flex-col">
           <span class="inline-flex items-center w-fit px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 text-[11px] font-semibold uppercase tracking-wider mb-4" data-i18n="service1_badge">Main Focus</span>
           <div class="w-10 h-10 rounded-lg bg-indigo-50 flex items-center justify-center mb-4">
             <i data-lucide="workflow" class="w-5 h-5 text-indigo-600"></i>
@@ -186,7 +180,7 @@
 
 
         <!-- Service 4 -->
-        <div class="rounded-2xl bg-surface border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-6 sm:p-7 flex flex-col">
+        <div class="rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-6 sm:p-7 flex flex-col">
           <div class="w-10 h-10 rounded-lg bg-indigo-50 flex items-center justify-center mb-4">
             <i data-lucide="calculator" class="w-5 h-5 text-indigo-600"></i>
           </div>
@@ -195,7 +189,7 @@
         </div>
 
         <!-- Service 5 -->
-        <div class="rounded-2xl bg-surface border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-6 sm:p-7 flex flex-col">
+        <div class="rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-6 sm:p-7 flex flex-col">
           <div class="w-10 h-10 rounded-lg bg-sky-50 flex items-center justify-center mb-4">
             <i data-lucide="trending-up" class="w-5 h-5 text-sky-600"></i>
           </div>
@@ -204,7 +198,7 @@
         </div>
 
         <!-- Service 6 -->
-        <div class="rounded-2xl bg-surface border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-6 sm:p-7 flex flex-col">
+        <div class="rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-6 sm:p-7 flex flex-col">
           <div class="w-10 h-10 rounded-lg bg-amber-50 flex items-center justify-center mb-4">
             <i data-lucide="app-window" class="w-5 h-5 text-amber-600"></i>
           </div>
@@ -213,7 +207,7 @@
         </div>
 
         <!-- Service 2: AI Consulting -->
-        <div class="rounded-2xl bg-surface border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-6 sm:p-7 flex flex-col">
+        <div class="rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-6 sm:p-7 flex flex-col">
           <div class="w-10 h-10 rounded-lg bg-sky-50 flex items-center justify-center mb-4">
             <i data-lucide="compass" class="w-5 h-5 text-sky-600"></i>
           </div>
@@ -222,7 +216,7 @@
         </div>
 
         <!-- Service 3: Website Development -->
-        <div class="rounded-2xl bg-surface border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-6 sm:p-7 flex flex-col">
+        <div class="rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-6 sm:p-7 flex flex-col">
           <div class="w-10 h-10 rounded-lg bg-emerald-50 flex items-center justify-center mb-4">
             <i data-lucide="layout-template" class="w-5 h-5 text-emerald-600"></i>
           </div>
@@ -246,7 +240,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
         <!-- Project 1: OnlyMed -->
-        <div onclick="openModal('onlymed')" class="group cursor-pointer rounded-2xl bg-surface hover:bg-slate-100/60 border border-slate-200 hover:border-slate-300 hover:shadow-md p-6 sm:p-7 transition-all flex flex-col justify-between">
+        <div onclick="openModal('onlymed')" class="group cursor-pointer rounded-2xl bg-white hover:bg-slate-50/60 border border-slate-200 hover:border-slate-300 hover:shadow-md p-6 sm:p-7 transition-all flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
               <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 uppercase tracking-wider" data-i18n="p1_category">AI Customer Support Agent</span>
@@ -280,7 +274,7 @@
         </div>
 
         <!-- Project 2: IG DM Automation -->
-        <div onclick="openModal('dm-automation')" class="group cursor-pointer rounded-2xl bg-surface hover:bg-slate-100/60 border border-slate-200 hover:border-slate-300 hover:shadow-md p-6 sm:p-7 transition-all flex flex-col justify-between">
+        <div onclick="openModal('dm-automation')" class="group cursor-pointer rounded-2xl bg-white hover:bg-slate-50/60 border border-slate-200 hover:border-slate-300 hover:shadow-md p-6 sm:p-7 transition-all flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
               <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-100 uppercase tracking-wider" data-i18n="p2_category">E-commerce Recovery Automation</span>
@@ -314,7 +308,7 @@
         </div>
 
         <!-- Project 3: AI Media Pipeline -->
-        <div onclick="openModal('media-pipeline')" class="group cursor-pointer rounded-2xl bg-surface hover:bg-slate-100/60 border border-slate-200 hover:border-slate-300 hover:shadow-md p-6 sm:p-7 transition-all flex flex-col justify-between">
+        <div onclick="openModal('media-pipeline')" class="group cursor-pointer rounded-2xl bg-white hover:bg-slate-50/60 border border-slate-200 hover:border-slate-300 hover:shadow-md p-6 sm:p-7 transition-all flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
               <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-100 uppercase tracking-wider" data-i18n="p3_category">AI Creative Production</span>
@@ -348,7 +342,7 @@
         </div>
 
         <!-- Project 4: Financial Accounting Bot -->
-        <div onclick="openModal('accounting-bot')" class="group cursor-pointer rounded-2xl bg-surface hover:bg-slate-100/60 border border-slate-200 hover:border-slate-300 hover:shadow-md p-6 sm:p-7 transition-all flex flex-col justify-between">
+        <div onclick="openModal('accounting-bot')" class="group cursor-pointer rounded-2xl bg-white hover:bg-slate-50/60 border border-slate-200 hover:border-slate-300 hover:shadow-md p-6 sm:p-7 transition-all flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
               <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100 uppercase tracking-wider" data-i18n="p4_category">Internal Finance</span>
@@ -392,25 +386,25 @@
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="p-5 rounded-xl bg-surface border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+        <div class="p-5 rounded-xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
           <div class="text-xs font-mono font-semibold text-indigo-600 mb-3">01 — AUDIT</div>
           <h3 class="text-sm font-bold text-slate-900 mb-2" data-i18n="proc_s1_t">1. Understand</h3>
           <p class="text-[13px] text-slate-500 leading-relaxed" data-i18n="proc_s1_d">We map how your team works today and find the repetitive tasks that eat up the most time.</p>
         </div>
 
-        <div class="p-5 rounded-xl bg-surface border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+        <div class="p-5 rounded-xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
           <div class="text-xs font-mono font-semibold text-sky-600 mb-3">02 — DESIGN</div>
           <h3 class="text-sm font-bold text-slate-900 mb-2" data-i18n="proc_s2_t">2. Design</h3>
           <p class="text-[13px] text-slate-500 leading-relaxed" data-i18n="proc_s2_d">We plan the solution with you: what gets automated, what stays with your team, and which tools it connects to.</p>
         </div>
 
-        <div class="p-5 rounded-xl bg-surface border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+        <div class="p-5 rounded-xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
           <div class="text-xs font-mono font-semibold text-amber-600 mb-3">03 — DEPLOY</div>
           <h3 class="text-sm font-bold text-slate-900 mb-2" data-i18n="proc_s3_t">3. Build &amp; Launch</h3>
           <p class="text-[13px] text-slate-500 leading-relaxed" data-i18n="proc_s3_d">We build it, test it with real cases, and launch it in phases, with a demo at each step.</p>
         </div>
 
-        <div class="p-5 rounded-xl bg-surface border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+        <div class="p-5 rounded-xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
           <div class="text-xs font-mono font-semibold text-emerald-600 mb-3">04 — TELEMETRY</div>
           <h3 class="text-sm font-bold text-slate-900 mb-2" data-i18n="proc_s4_t">4. Support &amp; Improve</h3>
           <p class="text-[13px] text-slate-500 leading-relaxed" data-i18n="proc_s4_d">After launch we monitor the system, fix issues, and improve it as your business grows.</p>
@@ -420,7 +414,7 @@
 
     <!-- Lead Form -->
     <section id="get-started" class="mb-28">
-      <div class="max-w-2xl mx-auto rounded-2xl bg-surface border border-slate-200 shadow-sm p-8 sm:p-12">
+      <div class="max-w-2xl mx-auto rounded-2xl bg-white border border-slate-200 shadow-sm p-8 sm:p-12">
         <div class="text-center mb-8">
           <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 block mb-2" data-i18n="leadform_pretitle">Let's Talk</span>
           <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-3" data-i18n="leadform_title">Book a Consultation</h2>
@@ -431,19 +425,19 @@
           <div>
             <label for="lf_name" class="block text-xs font-semibold text-slate-700 mb-1.5" data-i18n="leadform_name_label">Name</label>
             <input type="text" id="lf_name" name="name" required
-              class="w-full px-4 py-3 rounded-lg border border-slate-200 text-sm text-slate-900 bg-surface focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+              class="w-full px-4 py-3 rounded-lg border border-slate-200 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
               data-i18n-placeholder="leadform_name_placeholder" placeholder="Your full name">
           </div>
           <div>
             <label for="lf_phone" class="block text-xs font-semibold text-slate-700 mb-1.5" data-i18n="leadform_phone_label">Phone / WhatsApp</label>
             <input type="tel" id="lf_phone" name="phone" required
-              class="w-full px-4 py-3 rounded-lg border border-slate-200 text-sm text-slate-900 bg-surface focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+              class="w-full px-4 py-3 rounded-lg border border-slate-200 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
               data-i18n-placeholder="leadform_phone_placeholder" placeholder="+20 1xx xxx xxxx">
           </div>
           <div>
             <label for="lf_service" class="block text-xs font-semibold text-slate-700 mb-1.5" data-i18n="leadform_service_label">Service</label>
             <select id="lf_service" name="service" required
-              class="w-full px-4 py-3 rounded-lg border border-slate-200 text-sm text-slate-900 bg-surface focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
+              class="w-full px-4 py-3 rounded-lg border border-slate-200 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
               <option value="" data-i18n="leadform_service_placeholder">Select a service</option>
               <option value="AI Automation & Agentic Systems" data-i18n="service1_title">AI Agents &amp; Automation</option>
               <option value="Finance & HR Automation" data-i18n="service4_title">Finance &amp; HR Automation</option>
@@ -456,12 +450,12 @@
           <div>
             <label for="lf_message" class="block text-xs font-semibold text-slate-700 mb-1.5" data-i18n="leadform_message_label">Message</label>
             <textarea id="lf_message" name="message" rows="4" required
-              class="w-full px-4 py-3 rounded-lg border border-slate-200 text-sm text-slate-900 bg-surface focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition resize-none"
+              class="w-full px-4 py-3 rounded-lg border border-slate-200 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition resize-none"
               data-i18n-placeholder="leadform_message_placeholder" placeholder="Tell us about your business and what you need..."></textarea>
           </div>
 
           <button type="submit" id="lf_submitBtn"
-            class="w-full px-6 py-3.5 rounded-lg bg-gradient-to-r from-indigo-500 to-[#6B4BFF] hover:opacity-90 text-white text-sm font-semibold transition shadow-sm flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+            class="w-full px-6 py-3.5 rounded-lg bg-gradient-to-r from-indigo-500 to-indigo-700 hover:opacity-90 text-white text-sm font-semibold transition shadow-sm flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
             <span id="lf_submitBtnText" data-i18n="leadform_submit">Send Request</span>
           </button>
 
@@ -486,25 +480,25 @@
         <p class="text-slate-500 text-sm font-normal mb-8 leading-relaxed" data-i18n="cta_desc">Tell us about it. We'll review it with you and tell you honestly whether automation is worth it.</p>
 
         <div class="flex flex-wrap items-center justify-center gap-3">
-          <a href="tel:+201098238870" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-gradient-to-r from-indigo-500 to-[#4B1FFF] hover:opacity-90 text-white text-sm font-semibold transition shadow-sm">
+          <a href="tel:+201098238870" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition shadow-sm">
             <i data-lucide="phone" class="w-3.5 h-3.5"></i> <span data-i18n="cta_call">Call Us</span>
           </a>
-          <a href="https://wa.me/201098238870" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-surface hover:bg-slate-100 text-slate-700 border border-slate-200 text-sm font-semibold transition">
+          <a href="https://wa.me/201098238870" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-sm font-semibold transition">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" class="text-emerald-600" aria-hidden="true">
               <path d="M12.04 2c-5.52 0-10 4.48-10 10 0 1.77.46 3.5 1.33 5.02L2 22l5.12-1.34A9.96 9.96 0 0 0 12.04 22c5.52 0 10-4.48 10-10s-4.48-10-10-10zm0 18.17c-1.6 0-3.17-.43-4.54-1.24l-.33-.19-3.04.8.81-2.96-.2-.3a8.17 8.17 0 0 1-1.25-4.3c0-4.52 3.68-8.2 8.2-8.2 2.19 0 4.25.86 5.8 2.4a8.14 8.14 0 0 1 2.4 5.8c0 4.52-3.67 8.2-8.19 8.2zm4.5-6.14c-.25-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.56.12-.17.25-.64.8-.78.96-.14.17-.29.19-.53.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42-.14-.01-.31-.01-.47-.01a.9.9 0 0 0-.65.31c-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.73 2.64 4.2 3.7.59.25 1.05.4 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.23-.17-.48-.29z"/>
             </svg> <span data-i18n="cta_whatsapp">WhatsApp</span>
           </a>
-          <a href="mailto:abdelrahmansafwat676@gmail.com" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-surface hover:bg-slate-100 text-slate-700 border border-slate-200 text-sm font-semibold transition">
+          <a href="mailto:abdelrahmansafwat676@gmail.com" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-sm font-semibold transition">
             <i data-lucide="mail" class="w-3.5 h-3.5 text-sky-600"></i> <span data-i18n="cta_email">Email Us</span>
           </a>
-          <a href="https://www.instagram.com/nexflow__ai/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-surface hover:bg-slate-100 text-slate-700 border border-slate-200 text-sm font-semibold transition">
+          <a href="https://www.instagram.com/nexflow__ai/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-sm font-semibold transition">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-pink-600" aria-hidden="true">
               <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
               <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
               <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
             </svg> <span data-i18n="cta_instagram">Instagram</span>
           </a>
-          <a href="https://www.tiktok.com/@nexflow__ai" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-surface hover:bg-slate-100 text-slate-700 border border-slate-200 text-sm font-semibold transition">
+          <a href="https://www.tiktok.com/@nexflow__ai" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-sm font-semibold transition">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" class="text-slate-900" aria-hidden="true">
               <path d="M16.6 5.82c-.77-.84-1.2-1.93-1.2-3.1h-3.07v13.6a2.6 2.6 0 1 1-1.83-2.48V10.7a5.6 5.6 0 1 0 4.9 5.56V9.4a6.76 6.76 0 0 0 4.04 1.33V7.66a3.9 3.9 0 0 1-2.84-1.84z"/>
             </svg> <span data-i18n="cta_tiktok">TikTok</span>
@@ -516,8 +510,8 @@
   </main>
 
   <!-- Project Inspector Modal -->
-  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-    <div class="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto custom-scrollbar bg-surface border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-2xl text-start">
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto custom-scrollbar bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-2xl text-start">
 
       <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-200">
         <div class="flex items-center gap-2">
