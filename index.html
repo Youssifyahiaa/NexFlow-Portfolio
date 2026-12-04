@@ -81,8 +81,8 @@
           <span id="langLabel">العربية</span>
         </button>
 
-        <a href="#contact" class="hidden sm:flex text-sm font-semibold px-4 py-2 rounded-md bg-slate-900 hover:bg-slate-800 text-white transition items-center gap-1.5 shadow-sm" data-i18n="nav_cta">
-          <span>Schedule Call</span>
+        <a href="#contact" class="hidden sm:flex text-sm font-semibold px-4 py-2 rounded-md bg-slate-900 hover:bg-slate-800 text-white transition items-center gap-1.5 shadow-sm">
+          <span data-i18n="nav_cta">Book a Call</span>
           <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
         </a>
 
@@ -125,7 +125,7 @@
           <span data-i18n="hero_btn_explore">See Our Work</span>
           <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
         </a>
-        <a href="#get-started" class="px-6 py-3.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold border border-slate-200 transition" data-i18n="hero_btn_consult">Book a Free Consultation</a>
+        <a href="#get-started" class="px-6 py-3.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold border border-slate-200 transition" data-i18n="hero_btn_consult">Book a Consultation</a>
       </div>
 
       <!-- Stats -->
@@ -175,7 +175,35 @@
             <i data-lucide="workflow" class="w-5 h-5 text-indigo-600"></i>
           </div>
           <h3 class="text-base font-bold text-slate-900 mb-2" data-i18n="service1_title">AI Agents &amp; Automation</h3>
-          <p class="text-sm text-slate-500 leading-relaxed" data-i18n="service1_desc">Assistants and workflows that take the repetitive work off your team: answering customers, following up on leads, moving data between your tools, and keeping records up to date.</p>
+          <p class="text-sm text-slate-500 leading-relaxed" data-i18n="service1_desc">Assistants and workflows that take the repetitive work off your team: answering customers on WhatsApp and Instagram, following up on leads, moving data between your tools, and keeping records up to date.</p>
+        </div>
+
+
+        <!-- Service 4 -->
+        <div class="rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-6 sm:p-7 flex flex-col">
+          <div class="w-10 h-10 rounded-lg bg-indigo-50 flex items-center justify-center mb-4">
+            <i data-lucide="calculator" class="w-5 h-5 text-indigo-600"></i>
+          </div>
+          <h3 class="text-base font-bold text-slate-900 mb-2" data-i18n="service4_title">Finance & HR Automation</h3>
+          <p class="text-sm text-slate-500 leading-relaxed" data-i18n="service4_desc">Invoices, commissions, fixed costs, attendance and payroll, calculated and recorded automatically so your accountant reviews the numbers instead of typing them.</p>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-6 sm:p-7 flex flex-col">
+          <div class="w-10 h-10 rounded-lg bg-sky-50 flex items-center justify-center mb-4">
+            <i data-lucide="trending-up" class="w-5 h-5 text-sky-600"></i>
+          </div>
+          <h3 class="text-base font-bold text-slate-900 mb-2" data-i18n="service5_title">CRM & Sales Systems</h3>
+          <p class="text-sm text-slate-500 leading-relaxed" data-i18n="service5_desc">A clear view of every lead and deal, automatic follow-ups, sales reports, and marketing campaigns set up and running. Your sales team still closes; we make sure no lead gets lost.</p>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-6 sm:p-7 flex flex-col">
+          <div class="w-10 h-10 rounded-lg bg-amber-50 flex items-center justify-center mb-4">
+            <i data-lucide="layers" class="w-5 h-5 text-amber-600"></i>
+          </div>
+          <h3 class="text-base font-bold text-slate-900 mb-2" data-i18n="service6_title">Custom Business Platforms</h3>
+          <p class="text-sm text-slate-500 leading-relaxed" data-i18n="service6_desc">When you need more than one tool, we combine agents, automations and dashboards into one ERP-style system built around how your company works.</p>
         </div>
 
         <!-- Service 2: AI Consulting -->
@@ -389,7 +417,7 @@
       <div class="max-w-2xl mx-auto rounded-2xl bg-white border border-slate-200 shadow-sm p-8 sm:p-12">
         <div class="text-center mb-8">
           <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 block mb-2" data-i18n="leadform_pretitle">Let's Talk</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-3" data-i18n="leadform_title">Get a Free Consultation</h2>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-3" data-i18n="leadform_title">Book a Consultation</h2>
           <p class="text-slate-500 text-sm leading-relaxed" data-i18n="leadform_desc">Tell us a bit about your business and what you need — we'll get back to you shortly.</p>
         </div>
 
@@ -412,6 +440,9 @@
               class="w-full px-4 py-3 rounded-lg border border-slate-200 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
               <option value="" data-i18n="leadform_service_placeholder">Select a service</option>
               <option value="AI Automation & Agentic Systems" data-i18n="service1_title">AI Agents &amp; Automation</option>
+              <option value="Finance & HR Automation" data-i18n="service4_title">Finance &amp; HR Automation</option>
+              <option value="CRM & Sales Systems" data-i18n="service5_title">CRM &amp; Sales Systems</option>
+              <option value="Custom Business Platforms" data-i18n="service6_title">Custom Business Platforms</option>
               <option value="AI Consulting" data-i18n="service2_title">AI Consulting</option>
               <option value="Website Development" data-i18n="service3_title">Website Development</option>
             </select>
@@ -534,17 +565,23 @@
         services_title: "Our Services",
         service1_badge: "Main Focus",
         service1_title: "AI Agents & Automation",
-        service1_desc: "Assistants and workflows that take the repetitive work off your team: answering customers, following up on leads, moving data between your tools, and keeping records up to date.",
+        service1_desc: "Assistants and workflows that take the repetitive work off your team: answering customers on WhatsApp and Instagram, following up on leads, moving data between your tools, and keeping records up to date.",
         service2_title: "AI Consulting",
         service2_desc: "Not sure where AI fits in your business? We sit with your team, look at how work actually gets done today, and show you where automation will save the most time and money.",
         service3_title: "Website Development",
         service3_desc: "Fast, clean websites and landing pages that bring in leads and connect directly to your sales and follow-up workflows.",
+        service4_title: "Finance & HR Automation",
+        service4_desc: "Invoices, commissions, fixed costs, attendance and payroll, calculated and recorded automatically so your accountant reviews the numbers instead of typing them.",
+        service5_title: "CRM & Sales Systems",
+        service5_desc: "A clear view of every lead and deal, automatic follow-ups, sales reports, and marketing campaigns set up and running. Your sales team still closes; we make sure no lead gets lost.",
+        service6_title: "Custom Business Platforms",
+        service6_desc: "When you need more than one tool, we combine agents, automations and dashboards into one ERP-style system built around how your company works.",
         hero_badge: "AI Agents · Workflows · Agentic Systems",
         hero_title_1: "Your team does the important work.",
         hero_title_highlight: "We automate the rest.",
         hero_description: "We build AI agents and automated workflows for growing businesses: sales and support assistants on Instagram and WhatsApp, finance and operations automation, and custom systems that connect the tools you already use.",
         hero_btn_explore: "See Our Work",
-        hero_btn_consult: "Book a Free Consultation",
+        hero_btn_consult: "Book a Consultation",
         stat_v1: "65 images", stat_v2: "AR + EN", stat_v3: "People first",
         stat_latency_label: "Creative production",
         stat_latency: "AI-generated ad images in under 5 minutes",
@@ -588,7 +625,7 @@
         cta_tiktok: "TikTok",
         modal_close: "Close",
         leadform_pretitle: "Let's Talk",
-        leadform_title: "Get a Free Consultation",
+        leadform_title: "Book a Consultation",
         leadform_desc: "Tell us a bit about your business and what you need — we'll get back to you shortly.",
         leadform_name_label: "Name",
         leadform_name_placeholder: "Your full name",
@@ -615,17 +652,23 @@
         services_title: "خدماتنا",
         service1_badge: "تخصصنا الأساسي",
         service1_title: "وكلاء الذكاء الاصطناعي والأتمتة",
-        service1_desc: "مساعدين وأنظمة بتشيل الشغل المتكرر من على فريقك: الرد على العملاء، متابعة العملاء المحتملين، نقل البيانات بين أدواتك، وتحديث السجلات أول بأول.",
+        service1_desc: "مساعدين وأنظمة بتشيل الشغل المتكرر من على فريقك: الرد على العملاء على WhatsApp وInstagram، متابعة العملاء المحتملين، نقل البيانات بين أدواتك، وتحديث السجلات أول بأول.",
         service2_title: "استشارات الذكاء الاصطناعي",
         service2_desc: "مش عارف الذكاء الاصطناعي ممكن يفيدك فين؟ بنقعد مع فريقك، نفهم الشغل ماشي إزاي، ونوضحلك فين الأتمتة هتوفر أكتر وقت وفلوس.",
         service3_title: "تصميم وتطوير المواقع",
         service3_desc: "مواقع وصفحات هبوط سريعة ونظيفة بتجيبلك عملاء، ومتوصلة مباشرة بأنظمة المبيعات والمتابعة عندك.",
+        service4_title: "أتمتة الحسابات والموارد البشرية",
+        service4_desc: "الفواتير والعمولات والمصاريف الثابتة والحضور والمرتبات بتتحسب وتتسجل لوحدها، والمحاسب يراجع الأرقام بدل ما يكتبها.",
+        service5_title: "أنظمة CRM والمبيعات",
+        service5_desc: "كل عميل محتمل وكل صفقة قدامك، متابعة تلقائية، تقارير مبيعات، وحملات تسويق متظبطة وشغالة. فريق المبيعات هو اللي بيقفل البيعة، وإحنا بنضمن إن مفيش عميل يضيع.",
+        service6_title: "منصات أعمال مخصصة",
+        service6_desc: "لما تحتاج أكتر من أداة، بنجمع الوكلاء والأتمتة ولوحات المتابعة في نظام واحد على شكل ERP، متفصّل على طريقة شغل شركتك.",
         hero_badge: "AI Agents · Workflows · Agentic Systems",
         hero_title_1: "فريقك يركز في الشغل المهم.",
         hero_title_highlight: "والباقي علينا نأتمته.",
         hero_description: "بنبني وكلاء ذكاء اصطناعي وأنظمة أتمتة للشركات اللي بتكبر: مساعدين مبيعات وخدمة عملاء على Instagram وWhatsApp، أتمتة الحسابات والعمليات، وأنظمة مخصصة بتربط الأدوات اللي بتستخدمها فعلاً.",
         hero_btn_explore: "شوف شغلنا",
-        hero_btn_consult: "احجز استشارة مجانية",
+        hero_btn_consult: "احجز استشارة",
         stat_v1: "65 صورة", stat_v2: "عربي + إنجليزي", stat_v3: "الناس أولاً",
         stat_latency_label: "إنتاج المحتوى",
         stat_latency: "إعلانية بالذكاء الاصطناعي في أقل من 5 دقايق",
@@ -669,7 +712,7 @@
         cta_tiktok: "تيك توك",
         modal_close: "إغلاق",
         leadform_pretitle: "لنتحدث",
-        leadform_title: "احصل على استشارة مجانية",
+        leadform_title: "احجز استشارة",
         leadform_desc: "أخبرنا قليلاً عن نشاطك التجاري وما تحتاجه — سنتواصل معك في أقرب وقت.",
         leadform_name_label: "الاسم",
         leadform_name_placeholder: "اسمك الكامل",
