@@ -1,0 +1,74 @@
+---
+import '@fontsource-variable/manrope';
+import '@fontsource/ibm-plex-sans-arabic/400.css';
+import '@fontsource/ibm-plex-sans-arabic/500.css';
+import '@fontsource/ibm-plex-sans-arabic/600.css';
+import '@fontsource/ibm-plex-sans-arabic/700.css';
+import '../styles/global.css';
+import { ui, path, type Lang } from '../data/content';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  altPath: string; // path of the same page in the other language
+}
+const { lang, title, description, altPath } = Astro.props;
+const t = ui[lang];
+const pageTitle = title ?? t.meta.title;
+const pageDesc = description ?? t.meta.description;
+const home = path(lang);
+const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
+---
+<!doctype html>
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    <link rel="icon" type="image/png" href="/assets/nexflow-mark.png" />
+    <link rel="canonical" href={site + Astro.url.pathname} />
+    <link rel="alternate" hreflang={lang === 'ar' ? 'en' : 'ar'} href={site + altPath} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:image" content={`${site}/assets/nexflow-logo-full.jpg`} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a href={home} class="brand" aria-label="Nexflow">
+          <img src="/assets/nexflow-mark.png" alt="" width="34" height="34" />
+          <span>Nexflow</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a href={`${home === '/' ? '' : home}/#services`}>{t.nav.services}</a>
+          <a href={`${home === '/' ? '' : home}/#work`}>{t.nav.work}</a>
+          <a href={`${home === '/' ? '' : home}/#process`}>{t.nav.process}</a>
+          <a href={`${home === '/' ? '' : home}/#contact`}>{t.nav.contact}</a>
+        </nav>
+        <div class="header-actions">
+          <a class="lang-switch" href={altPath} hreflang={lang === 'ar' ? 'en' : 'ar'}>{t.nav.switchLang}</a>
+          <a class="btn btn-dark btn-sm" href={`${home === '/' ? '' : home}/#contact`}>{t.nav.cta}</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <a href={home} class="brand">
+          <img src="/assets/nexflow-mark.png" alt="" width="28" height="28" />
+          <span>Nexflow</span>
+        </a>
+        <p class="footer-tagline">{t.footer.tagline}</p>
+        <p class="footer-copy">© {new Date().getFullYear()} {t.footer.rights}</p>
+      </div>
+    </footer>
+  </body>
+</html>

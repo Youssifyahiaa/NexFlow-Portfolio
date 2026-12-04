@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import CaseStudy from '../../components/CaseStudy.astro';
+import { caseStudies } from '../../data/content';
+export function getStaticPaths() {
+  return caseStudies.map((study) => ({ params: { slug: study.slug }, props: { study } }));
+}
+const { study } = Astro.props;
+---
+<Base lang="en" title={`${study.en.title} | Nexflow`} description={study.en.summary} altPath={`/ar/work/${study.slug}`}>
+  <CaseStudy lang="en" study={study} />
+</Base>

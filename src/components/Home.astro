@@ -1,0 +1,182 @@
+---
+import { ui, caseStudies, tools, contact, path, type Lang } from '../data/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const num = (i: number) => String(i + 1).padStart(2, '0');
+---
+<section class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">{t.hero.eyebrow}</p>
+    <h1 class="hero-title">
+      <span>{t.hero.line1}</span>
+      <span class="accent">{t.hero.line2}</span>
+    </h1>
+    <p class="hero-desc">{t.hero.desc}</p>
+    <div class="hero-actions">
+      <a class="btn btn-dark" href="#work">{t.hero.primary}</a>
+      <a class="btn btn-line" href="#contact">{t.hero.secondary}</a>
+    </div>
+    <div class="tools">
+      <p class="tools-label">{t.hero.toolsLabel}</p>
+      <ul class="tools-list" dir="ltr">
+        {tools.map((tool) => <li>{tool}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="facts">
+  <div class="wrap facts-grid">
+    {t.facts.map((f) => (
+      <div class="fact">
+        <p class="fact-value">{f.value}</p>
+        <p class="fact-label">{f.label}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<section id="services" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">{t.services.eyebrow}</p>
+      <h2>{t.services.title}</h2>
+      <p class="section-intro">{t.services.intro}</p>
+    </div>
+    <ol class="services">
+      {t.services.items.map((s, i) => (
+        <li class="service">
+          <span class="service-num">{num(i)}</span>
+          <h3>{s.title}</h3>
+          <p>{s.desc}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section id="work" class="section section-tint">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">{t.work.eyebrow}</p>
+      <h2>{t.work.title}</h2>
+      <p class="section-intro">{t.work.intro}</p>
+    </div>
+    <ul class="work-list">
+      {caseStudies.map((c) => (
+        <li>
+          <a class="work-item" href={path(lang, `/work/${c.slug}`)}>
+            <div class="work-meta">
+              <span>{c.client}</span>
+              <span>{c[lang].category}</span>
+            </div>
+            <div class="work-body">
+              <h3>{c[lang].title}</h3>
+              <p>{c[lang].summary}</p>
+              {c.highlight && <p class="work-highlight">{c.highlight[lang]}</p>}
+            </div>
+            <span class="work-arrow" aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span>
+            <span class="sr-only">{t.work.read}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section id="process" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">{t.process.eyebrow}</p>
+      <h2>{t.process.title}</h2>
+    </div>
+    <ol class="steps">
+      {t.process.steps.map((s, i) => (
+        <li class="step">
+          <span class="step-num">{num(i)}</span>
+          <h3>{s.title}</h3>
+          <p>{s.desc}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section id="contact" class="section contact">
+  <div class="wrap contact-grid">
+    <div class="contact-intro">
+      <p class="eyebrow">{t.contact.eyebrow}</p>
+      <h2>{t.contact.title}</h2>
+      <p class="section-intro">{t.contact.desc}</p>
+      <div class="direct">
+        <p class="direct-label">{t.contact.direct}</p>
+        <ul class="direct-list">
+          <li><a href={contact.whatsapp} target="_blank" rel="noopener">{t.contact.whatsapp}<span dir="ltr">{contact.phone}</span></a></li>
+          <li><a href={contact.phoneHref}>{t.contact.call}<span dir="ltr">{contact.phone}</span></a></li>
+          <li><a href={`mailto:${contact.email}`}>{t.contact.email}<span dir="ltr">{contact.email}</span></a></li>
+        </ul>
+        <p class="socials">
+          <a href={contact.instagram} target="_blank" rel="noopener">Instagram</a>
+          <a href={contact.tiktok} target="_blank" rel="noopener">TikTok</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <form id="leadForm" data-endpoint={contact.formEndpoint} data-sending={t.contact.sending} data-submit={t.contact.submit}>
+        <label>
+          <span>{t.contact.name}</span>
+          <input name="name" required autocomplete="name" placeholder={t.contact.namePh} />
+        </label>
+        <label>
+          <span>{t.contact.phone}</span>
+          <input name="phone" required type="tel" autocomplete="tel" dir="ltr" placeholder="+20 1xx xxx xxxx" />
+        </label>
+        <label>
+          <span>{t.contact.service}</span>
+          <select name="service" required>
+            <option value="">{t.contact.servicePh}</option>
+            {ui.en.services.items.map((s, i) => <option value={s.title}>{t.services.items[i].title}</option>)}
+          </select>
+        </label>
+        <label>
+          <span>{t.contact.message}</span>
+          <textarea name="message" rows="4" placeholder={t.contact.messagePh}></textarea>
+        </label>
+        <p class="form-error" hidden>{t.contact.error}</p>
+        <button class="btn btn-dark btn-block" type="submit">{t.contact.submit}</button>
+      </form>
+      <div class="form-success" hidden>
+        <p class="form-success-title">{t.contact.successTitle}</p>
+        <p>{t.contact.successDesc}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('leadForm') as HTMLFormElement | null;
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button') as HTMLButtonElement;
+      const err = form.querySelector('.form-error') as HTMLElement;
+      err.hidden = true;
+      btn.disabled = true;
+      btn.textContent = form.dataset.sending ?? '';
+      const data = new URLSearchParams();
+      new FormData(form).forEach((v, k) => data.append(k, String(v)));
+      try {
+        await fetch(form.dataset.endpoint!, { method: 'POST', mode: 'no-cors', body: data });
+        form.hidden = true;
+        (form.parentElement!.querySelector('.form-success') as HTMLElement).hidden = false;
+      } catch {
+        err.hidden = false;
+        btn.disabled = false;
+        btn.textContent = form.dataset.submit ?? '';
+      }
+    });
+  }
+</script>

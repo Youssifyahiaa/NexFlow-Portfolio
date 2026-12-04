@@ -1,0 +1,57 @@
+---
+import { ui, caseStudies, path, type Lang, type CaseStudy } from '../data/content';
+interface Props { lang: Lang; study: CaseStudy }
+const { lang, study } = Astro.props;
+const t = ui[lang].caseStudy;
+const c = study[lang];
+const idx = caseStudies.findIndex((s) => s.slug === study.slug);
+const next = caseStudies[(idx + 1) % caseStudies.length];
+const back = lang === 'ar' ? '→' : '←';
+const fwd = lang === 'ar' ? '←' : '→';
+---
+<article class="case">
+  <header class="case-hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <a class="back-link" href={`${path(lang) === '/' ? '' : path(lang)}/#work`}>{back} {t.back}</a>
+      <p class="eyebrow">{study.client} · {c.category}</p>
+      <h1>{c.title}</h1>
+      <p class="case-summary">{c.summary}</p>
+      <ul class="stack" dir="ltr">{study.stack.map((s) => <li>{s}</li>)}</ul>
+    </div>
+  </header>
+
+  <div class="wrap case-body">
+    <section class="case-block">
+      <h2>{t.problem}</h2>
+      <p>{c.problem}</p>
+    </section>
+    <section class="case-block">
+      <h2>{t.solution}</h2>
+      <p>{c.solution}</p>
+    </section>
+    <section class="case-block">
+      <h2>{t.flow}</h2>
+      <ol class="flow">
+        {c.flow.map((f) => <li>{f}</li>)}
+      </ol>
+    </section>
+    <section class="case-block">
+      <h2>{t.results}</h2>
+      <ul class="results">
+        {c.results.map((r) => <li>{r}</li>)}
+      </ul>
+    </section>
+  </div>
+
+  <div class="wrap case-footer">
+    <a class="next-case" href={path(lang, `/work/${next.slug}`)}>
+      <span class="eyebrow">{t.next}</span>
+      <span class="next-title">{next[lang].title} {fwd}</span>
+    </a>
+    <div class="case-cta">
+      <p>{t.ctaTitle}</p>
+      <a class="btn btn-dark" href={`${path(lang) === '/' ? '' : path(lang)}/#contact`}>{t.ctaBtn}</a>
+    </div>
+  </div>
+</article>
