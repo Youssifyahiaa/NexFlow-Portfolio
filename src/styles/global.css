@@ -253,3 +253,6 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+[dir='rtl'] .hero-title { line-height: 1.5; font-weight: 700; }
+[dir='rtl'] .accent { padding-bottom: .1em; }
