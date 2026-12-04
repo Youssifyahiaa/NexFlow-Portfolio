@@ -11,7 +11,7 @@ export const contact = {
     'https://script.google.com/macros/s/AKfycbx1u184h6y4QgCtxCtL_n4K-K7knauhTMXwemfkol0L0r_kFALNS_1nsBGlmskKlNOJ/exec',
 };
 
-export const tools = ['n8n', 'WhatsApp', 'Instagram', 'Shopify', 'Telegram', 'Google Sheets', 'Supabase', 'OpenAI'];
+export const tools = ['n8n', 'WhatsApp', 'Instagram', 'Shopify', 'Telegram', 'Google Sheets', 'Supabase', 'fal.ai'];
 
 type Service = { id: string; title: string; desc: string };
 type Step = { title: string; desc: string };
@@ -252,7 +252,6 @@ export const caseStudies: CaseStudy[] = [
     slug: 'marketing-house-ai-creatives',
     client: 'Marketing House',
     stack: ['n8n', 'fal.ai', 'Flux', 'Google Sheets'],
-    highlight: { en: '65 images in under 5 minutes', ar: '65 صورة في أقل من 5 دقايق' },
     en: {
       category: 'AI creative production',
       title: 'Ad creatives at scale for a marketing agency',
